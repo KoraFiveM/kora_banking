@@ -1,2 +1,3 @@
+- hardening: per-player rate limit on the bank request channel and `/givecash` (`Config.requestRateLimit`, `max = 0` disables)
 - 0.2.2
   - added version check

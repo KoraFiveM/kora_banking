@@ -16,6 +16,7 @@ Every key of `Config` in `config.lua`. Anything under `tiers.list` is open-ended
 
 | Key | Type | Default | Controls | Applies |
 | --- | --- | --- | --- | --- |
+| requestRateLimit | &#123; max, window &#125; | &#123; max = 30, window = 10000 &#125; | Requests per player on the bank channel and `/givecash`; `max = 0` turns it off. | Restart. |
 | transactionCallers | table&lt;string, true> | &#123; kora_housing = true, kora_phone = true &#125; | Resources allowed to call `ExecuteTransaction` and `GetOperation`. Read at call time. |  |
 | ui.accent | string \| nil | nil | Accent colour passed to the AppShell definition when it is a string. | Not registered with kora_lib's config editor. |
 | atmModels | string[] | prop_atm_01, prop_atm_02, prop_atm_03, prop_fleeca_atm, gabz_sm_pb_atmframe, v_5_b_atm1, v_5_b_atm2 | Model names targeted as ATMs and searched for nearby (client). | Restart. |

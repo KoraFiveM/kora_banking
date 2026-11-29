@@ -51,6 +51,8 @@ Config = {
     maxSharedMembers = 10,
     maxSharedMemberBytes = 512,
     memberRateLimit = { max = 5, window = 10000 },
+    -- Requests per player to the bank channel (open, card, PIN, actions) and /givecash. max = 0 turns the limit off.
+    requestRateLimit = { max = 30, window = 10000 },
     blipInfo = {
         category = 'Bank',
         sprite = 108,
