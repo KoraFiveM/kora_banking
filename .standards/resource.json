@@ -29,6 +29,7 @@
       "test/contracts.lua",
       "test/dates.lua",
       "test/finance.lua",
+      "test/kora_core_test.lua",
       "test/migrations.lua",
       "test/minamount.lua",
       "test/minamount_docs.lua",
