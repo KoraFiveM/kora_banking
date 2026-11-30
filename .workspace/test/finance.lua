@@ -1,6 +1,6 @@
 -- Real provider code against a transactional, rollback-capable SQL fixture.
-local spy = dofile('test/logging_spy.lua')
-local tools = dofile('test/kora_core_test.lua')('mocks.lua')
+local spy = dofile('.workspace/test/logging_spy.lua')
+local tools = dofile('.workspace/test/kora_core_test.lua')('mocks.lua')
 local json = { encode = tools.stableEncode, decode = tools.simpleDecode }
 local function copy(value) return json.decode(json.encode(value)) end
 local database = { players = { BUYER = { cash = 0, bank = 10000 }, SELLER = { cash = 0, bank = 0 } },

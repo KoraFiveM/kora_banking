@@ -1,6 +1,6 @@
 # kora_banking agent guide
 
-kora_banking is the Kora FiveM banking resource: personal, shared, society and gang accounts, bank branches and ATMs rendered through the kora_lib AppShell, plus legacy `qb-banking` exports and a durable transaction API. Layout: `config.lua` (shared Config and kora_lib config registration), `tiers.lua` and `dates.lua` (shared helpers), `client.lua` (app, targets, blips, ATM flow), `server.lua` (sessions, accounts, transfers, exports, command), `server/finance.lua` (durable transactions), `server/schema.lua` (database schema), `test/` (Lua tests, run with `test/run.sh`), `tests/` (kora_qa scenarios).
+kora_banking is the Kora FiveM banking resource: personal, shared, society and gang accounts, bank branches and ATMs rendered through the kora_lib AppShell, plus legacy `qb-banking` exports and a durable transaction API. Layout: `config.lua` (shared Config and kora_lib config registration), `tiers.lua` and `dates.lua` (shared helpers), `client.lua` (app, targets, blips, ATM flow), `server.lua` (sessions, accounts, transfers, exports, command), `server/finance.lua` (durable transactions), `server/schema.lua` (database schema), `.workspace/test/` (Lua tests, run with `.workspace/test/run.sh`), `tests/` (kora_qa scenarios).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
