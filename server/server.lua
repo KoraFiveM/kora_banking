@@ -776,9 +776,15 @@ registerCallbacks()
 -- Banking's own request channel is deliberately independent from kora_lib's
 -- callback registry. A live kora_lib reload must not make open/PIN/action
 -- requests disappear while kora_banking itself remains running.
+local function withinRequestRate(src, key)
+    local limit = Config.requestRateLimit
+    return not limit or limit.max < 1 or Kora.guard.rate(src, key, limit.max, limit.window)
+end
+
 RegisterNetEvent('kora_banking:server:request', function(requestId, operation, ...)
     local src = source
     if type(requestId) ~= 'number' or requestId % 1 ~= 0 or requestId < 1 then return end
+    if not withinRequestRate(src, 'banking:request') then return end
 
     local handler = operation == 'open' and openCallback
         or operation == 'atmCard' and atmCardCallback
@@ -854,7 +860,9 @@ end)
 exports.kora_core:addCommand('givecash', 'Give nearby player cash', {
     { name = 'id', help = 'Player ID' }, { name = 'amount', help = 'Amount' },
 }, true, function(src, args)
+    if not withinRequestRate(src, 'banking:givecash') then return end
     local target, amount = tonumber(args[1]), roundAmount(args[2])
+    if target == src then target = nil end
     if not target or not amount then return Kora.notify.send(src, { title = Kora.lang('title'), message = Kora.lang('error.valid_player_amount'), type = 'error' }) end
     local from, to = player(src), exports.kora_core:getPlayerData(target)
     if not from or not to then return Kora.notify.send(src, { title = Kora.lang('title'), message = Kora.lang('error.player_not_found'), type = 'error' }) end
