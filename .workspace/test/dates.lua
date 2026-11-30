@@ -1,7 +1,7 @@
 -- The FiveM client has no os library; every assertion below must pass without it.
 local realOs = os
 os = nil
-local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../'
+local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../../'
 dofile(root .. 'dates.lua')
 local D = BankingDates
 local function equal(a, b, m) if a ~= b then error(('%s: expected %s, got %s'):format(m, tostring(b), tostring(a)), 2) end end

@@ -1,4 +1,4 @@
-local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../'
+local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../../'
 local server = assert(io.open(root .. 'server.lua')):read('*a')
 
 assert(server:find('local function ensureOrganizationAccounts%(data%)'), 'missing live organization account discovery')

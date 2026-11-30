@@ -1,5 +1,5 @@
 -- Bank tiers (Config.tiers): location normalising, nearest-branch resolution, legacy coords, server-side gating.
-local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../'
+local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../../'
 dofile(root .. 'dates.lua')
 local callbacks, threads, noop = {}, {}, function() end
 local passed = 0

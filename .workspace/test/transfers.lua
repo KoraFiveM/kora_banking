@@ -1,5 +1,5 @@
 -- Player transfers: lookup by account number, shared/business account name and card number; offline credit via SQL.
-local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../'
+local root = debug.getinfo(1, 'S').source:sub(2):match('(.*/)') .. '../../'
 dofile(root .. 'dates.lua')
 local callbacks, threads, noop = {}, {}, function() end
 local function check(value, message) assert(value, message) end
