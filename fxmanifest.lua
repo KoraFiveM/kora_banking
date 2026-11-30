@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'kora_banking'
 author 'Kora'
-version '0.2.2'
+version '1.0.0'
 description 'Personal, shared, society and gang banking for Kora'
 
 provide 'qb-banking'
