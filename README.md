@@ -9,6 +9,8 @@
 
 # kora_banking
 
+Personal, shared, society and gang banking for the Kora framework: branches, ATMs, bank cards and a durable transaction API for other Kora resources.
+
 ## Features
 - kora_lib AppShell banking interface, shared with the administration menu
 - Clearly separated personal, society, gang, and shared balances
@@ -19,10 +21,11 @@
 - Optional bank tiers: Fleeca Bank branches for everyday cash, Pacific Standard (Big Bank) for shared accounts and larger limits
 - kora_lib callbacks, notifications and interactions
 - kora_core flat exports for players, money, inventory, commands, jobs, and gangs
-- Compatible `AddMoney`, `RemoveMoney`, and account exports for job resources
+- `AddMoney`, `RemoveMoney`, and account exports for job resources
 
 ## Requirements
 
+- `kora_theme`
 - `kora_lib`
 - `kora_sql`
 - `kora_core`
@@ -78,8 +81,6 @@ management) and keep the `Config.useDailyLimit` / `Config.dailyLimit` allowance.
 "Open <branch>" prompts are rebuilt when the server config arrives, so enabling tiers in `config.local.lua` shows the
 Fleeca / Pacific Standard markers without editing `config.lua`.
 
-The resource name is `kora_banking`. It provides the legacy `qb-banking` identity and card-use event so existing job resources can migrate without breaking.
-
 ## Durable resource transactions
 
 `Config.transactionCallers` authorizes server resources (default `kora_housing`).
@@ -132,24 +133,6 @@ login until its owning provider reconciles; retain the receipt/lock tables when
 restarting resources. Direct third-party SQL writes to player JSON bypass core
 coordination and are outside this guarantee.
 
-# License
-
-    QBCore Framework
-    Copyright (C) 2021 Joshua Eger
-
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <https://www.gnu.org/licenses/>
-
 ## Player transfers
 
 The "Another player" transfer accepts a character account number (citizen ID), a shared / society (job) / gang account
@@ -177,3 +160,23 @@ Full documentation: see [docs/](docs/index.md).
 ## Configuration
 
 Settings live in `shared/config.lua`. Debug output is off by default.
+
+## Compatibility
+
+`kora_banking` `provide`s `qb-banking` and handles the legacy card-use event, so existing scripts that call `qb-banking` keep working.
+
+## Credits
+
+Originally derived from the QBCore `qb-banking` resource (Copyright (C) 2021 Joshua Eger, QBCore Framework).
+
+## Licence
+
+GPL-3.0-or-later, see [LICENSE](LICENSE). Upstream notice:
+
+    QBCore Framework
+    Copyright (C) 2021 Joshua Eger
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
