@@ -1,6 +1,6 @@
 # kora_banking agent guide
 
-kora_banking is the Kora FiveM banking resource: personal, shared, society and gang accounts, bank branches and ATMs rendered through the kora_lib AppShell, plus legacy `qb-banking` exports and a durable transaction API. Layout: `config.lua` (shared Config and kora_lib config registration), `tiers.lua` and `dates.lua` (shared helpers), `client.lua` (app, targets, blips, ATM flow), `server.lua` (sessions, accounts, transfers, exports, command), `server/finance.lua` (durable transactions), `server/schema.lua` (database schema), `.workspace/test/` (Lua tests, run with `.workspace/test/run.sh`), `tests/` (kora_qa scenarios).
+kora_banking is the Kora FiveM banking resource: personal, shared, society and gang accounts, bank branches and ATMs rendered through the kora_lib AppShell, plus legacy `qb-banking` exports and a durable transaction API. Layout: `config.lua` (shared Config and kora_lib config registration), `tiers.lua` and `dates.lua` (shared helpers), `client.lua` (app, targets, blips, ATM flow), `server.lua` (sessions, accounts, transfers, exports, command), `server/finance.lua` (durable transactions), `server/schema.lua` (database schema), `.workspace/test/` (Lua tests, run with `.workspace/test/run.sh`).
 
 ## Documentation
 
@@ -10,7 +10,7 @@ When you add, change, or remove a feature, config option, command, export, event
 
 Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`/`slug`), relative links only between docs pages, assets inside `.workspace/docs/`, fenced code blocks with a language, and no raw `<`, `>`, `{`, `}` outside code (pages are parsed as MDX). The release version comes from `fxmanifest.lua`'s `version` field.
 
-Docs live in `.workspace/docs/`, kora_qa scenarios in `.workspace/qa/`. Release notes live in `.workspace/CHANGELOG.md` and `.workspace/patchnotes.md`; the version check is `server/kora_versioncheck.lua`.
+Docs live in `.workspace/docs/`. Release notes live in `.workspace/CHANGELOG.md` and `.workspace/patchnotes.md`; the version check is `server/kora_versioncheck.lua`.
 
 ## Shared contribution standards
 
