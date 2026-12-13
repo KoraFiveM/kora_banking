@@ -446,7 +446,12 @@ local function appDefinition()
                                 pageSize = 10,
                                 columns = {
                                     { key = 'type', label = Kora.lang('ui.type'), sortable = true },
-                                    { key = 'amount', label = Kora.lang('ui.amount'), align = 'right', sortable = true },
+                                    {
+                                        key = 'amount',
+                                        label = Kora.lang('ui.amount'),
+                                        align = 'right',
+                                        sortable = true,
+                                    },
                                     { key = 'reason', label = Kora.lang('ui.reference') },
                                     { key = 'date', label = Kora.lang('ui.date'), sortable = true },
                                 },
@@ -841,15 +846,11 @@ local function appDefinition()
             end
             for where in pairs(locked) do
                 content.blocks = content.blocks or {}
-                table.insert(
-                    content.blocks,
-                    1,
-                    {
-                        type = 'text',
-                        title = Kora.lang('ui.branch_unavailable'),
-                        text = Kora.lang('ui.available_at', where),
-                    }
-                )
+                table.insert(content.blocks, 1, {
+                    type = 'text',
+                    title = Kora.lang('ui.branch_unavailable'),
+                    text = Kora.lang('ui.available_at', where),
+                })
                 tab.content = content
             end
         end
